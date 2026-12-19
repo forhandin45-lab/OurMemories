@@ -1542,3 +1542,43 @@ input[type="file"] {
         padding: 2px;
     }
 }
+
+/* TOMBOL NOTIFIKASI */
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.notification-button {
+    border: 1px solid #d8b5a9;
+    background: #fffaf6;
+    color: #956052;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.notification-button:hover {
+    background: #f5e8e1;
+}
+
+.notification-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+@media (max-width: 600px) {
+    .navbar-actions {
+        gap: 6px;
+    }
+
+    .notification-button {
+        padding: 9px 10px;
+        font-size: 11px;
+    }
+}
