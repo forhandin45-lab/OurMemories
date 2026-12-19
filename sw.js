@@ -1,72 +1,121 @@
 
 /*
  RUANG KENANGAN
- SERVICE WORKER
- PUSH NOTIFICATIONS
+ SW.JS
+ SERVICE WORKER & PUSH NOTIFICATION
+*/
+
+/*
+ 1. INSTALL SERVICE WORKER
 */
 
 self.addEventListener("install", event => {
     self.skipWaiting();
 });
 
+
+/*
+ 2. ACTIVATE SERVICE WORKER
+*/
+
 self.addEventListener("activate", event => {
-    event.waitUntil(self.clients.claim());
+    event.waitUntil(
+        self.clients.claim()
+    );
 });
 
-// Menerima notifikasi dari server
-self.addEventListener("push", event => {
-    let data = {};
 
-    try {
-        data = event.data ? event.data.json() : {};
-    } catch {
-        data = {
-            title: "Ruang Kenangan",
-            body: event.data?.text() || "Ada kabar baru."
-        };
+/*
+ 3. RECEIVE PUSH NOTIFICATION
+*/
+
+self.addEventListener("push", event => {
+
+    let data = {
+        title: "Ruang Kenangan",
+        body: "Ada kenangan baru untukmu.",
+        url: "/OurMemories/"
+    };
+
+    if (event.data) {
+        try {
+            data = {
+                ...data,
+                ...event.data.json()
+            };
+        } catch (error) {
+            console.error(
+                "Push data error:",
+                error
+            );
+        }
     }
 
-    const title = data.title || "Ruang Kenangan";
-
     const options = {
-        body: data.body || "Ada aktivitas baru.",
-        icon: "./icon-192.png",
-        badge: "./icon-192.png",
-        tag: data.tag || "ruang-kenangan",
+        body: data.body,
+        icon: "/OurMemories/icon-192.png",
+        badge: "/OurMemories/icon-192.png",
         data: {
-            url: data.url || self.registration.scope
-        }
+            url: data.url || "/OurMemories/"
+        },
+        vibrate: [200, 100, 200],
+        tag: "ruang-kenangan",
+        renotify: true
     };
 
     event.waitUntil(
-        self.registration.showNotification(title, options)
+        self.registration.showNotification(
+            data.title,
+            options
+        )
     );
 });
 
-// Ketika notifikasi ditekan
-self.addEventListener("notificationclick", event => {
-    event.notification.close();
 
-    const targetUrl =
-        event.notification.data?.url ||
-        self.registration.scope;
+/*
+ 4. CLICK NOTIFICATION
+*/
 
-    event.waitUntil(
-        self.clients.matchAll({
-            type: "window",
-            includeUncontrolled: true
-        }).then(clientList => {
+self.addEventListener(
+    "notificationclick",
+    event => {
 
-            for (const client of clientList) {
-                if (
-                    client.url.startsWith(self.registration.scope) &&
-                    "focus" in client
-                ) {
-                    return client.focus();
+        event.notification.close();
+
+        const targetUrl =
+            new URL(
+                event.notification.data?.url ||
+                "/OurMemories/",
+                self.location.origin
+            ).href;
+
+        event.waitUntil(
+            self.clients.matchAll({
+                type: "window",
+                includeUncontrolled: true
+            }).then(clients => {
+
+                for (const client of clients) {
+
+                    if (
+                        new URL(client.url).origin ===
+                        self.location.origin
+                    ) {
+                        return client.navigate(targetUrl)
+                            .then(windowClient =>
+                                windowClient
+                                    ? windowClient.focus()
+                                    : self.clients.openWindow(
+                                        targetUrl
+                                    )
+                            );
+                    }
                 }
-            }
 
-            return self.clients.openWindow(targetUrl);
-        })
-    );
-});
+                return self.clients.openWindow(
+                    targetUrl
+                );
+            })
+        );
+    }
+);
