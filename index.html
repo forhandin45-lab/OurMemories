@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -11,25 +12,16 @@
 
 <body>
 
-    <!-- 
-         LOGIN
-    = -->
-
+    <!-- LOGIN -->
     <div id="loginScreen" class="login-screen">
 
         <div class="login-card">
 
-            <div class="login-heart">
-                ♡
-            </div>
+            <div class="login-heart">♡</div>
 
-            <p class="login-label">
-                RUANG PRIBADI
-            </p>
+            <p class="login-label">RUANG PRIBADI</p>
 
-            <h1>
-                Ruang Kenangan
-            </h1>
+            <h1>Ruang Kenangan</h1>
 
             <p class="login-description">
                 Tempat menyimpan kata-kata,
@@ -39,9 +31,17 @@
 
             <form id="loginForm">
 
-                <label for="password">
-                    Kata sandi
-                </label>
+                <label for="email">Alamat Gmail</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Masukkan alamat Gmail"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="password">Kata sandi</label>
 
                 <input
                     type="password"
@@ -51,51 +51,85 @@
                     required
                 >
 
-                <button
-                    type="submit"
-                    class="primary-button"
-                >
+                <button type="submit" class="primary-button">
                     Masuk
                 </button>
 
-                <p
-                    id="loginError"
-                    class="login-error"
-                ></p>
+                <p id="loginError" class="login-error"></p>
 
             </form>
 
         </div>
-
     </div>
 
 
-    <!-- 
-         PERTANYAAN KENANGAN
-    = -->
+    <!-- BUAT KATA SANDI AKUN -->
+    <div id="setPasswordScreen" class="login-screen hidden">
 
-    <div
-        id="memoryQuestionScreen"
-        class="memory-question-screen hidden"
-    >
+        <div class="login-card">
+
+            <div class="login-heart">♡</div>
+
+            <p class="login-label">
+                AKUN BERHASIL DIKONFIRMASI
+            </p>
+
+            <h1>Buat Kata Sandi</h1>
+
+            <p class="login-description">
+                Buat kata sandi baru untuk akun
+                Ruang Kenangan milikmu.
+            </p>
+
+            <form id="setPasswordForm">
+
+                <label for="newPassword">Kata sandi baru</label>
+
+                <input
+                    type="password"
+                    id="newPassword"
+                    placeholder="Minimal 8 karakter"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <label for="confirmPassword">Ulangi kata sandi</label>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Masukkan kembali kata sandi"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button type="submit" class="primary-button">
+                    Simpan Kata Sandi
+                </button>
+
+                <p id="setPasswordMessage" class="login-error"></p>
+
+            </form>
+
+        </div>
+    </div>
+
+
+    <!-- PERTANYAAN KENANGAN -->
+    <div id="memoryQuestionScreen" class="memory-question-screen hidden">
 
         <div class="memory-question-card">
 
-            <div class="question-heart">
-                ♡
-            </div>
+            <div class="question-heart">♡</div>
 
-            <p class="section-label">
-                SEBELUM MASUK
-            </p>
+            <p class="section-label">SEBELUM MASUK</p>
 
-            <h1>
-                Satu pertanyaan kecil...
-            </h1>
+            <h1>Satu pertanyaan kecil...</h1>
 
             <p class="question-description">
-                Coba ingat salah satu hal
-                tentang kita.
+                Coba ingat salah satu hal tentang kita.
             </p>
 
             <div class="question-box">
@@ -116,17 +150,11 @@
                     required
                 >
 
-                <button
-                    type="submit"
-                    class="primary-button"
-                >
+                <button type="submit" class="primary-button">
                     Masuk ke Ruang Kenangan
                 </button>
 
-                <p
-                    id="memoryQuestionError"
-                    class="question-error"
-                ></p>
+                <p id="memoryQuestionError" class="question-error"></p>
 
             </form>
 
@@ -139,40 +167,24 @@
             </button>
 
         </div>
-
     </div>
 
 
-    <!-- 
-         APLIKASI UTAMA
-    = -->
+    <!-- APLIKASI UTAMA -->
+    <div id="app" class="app hidden">
 
-    <div
-        id="app"
-        class="app hidden"
-    >
-
-        <!-- 
-             NAVBAR
-        = -->
-
+        <!-- NAVBAR -->
         <header class="topbar">
 
             <div class="brand">
 
-                <div class="brand-icon">
-                    ♡
-                </div>
+                <div class="brand-icon">♡</div>
 
                 <div class="brand-text">
 
-                    <strong>
-                        Ruang Kenangan
-                    </strong>
+                    <strong>Ruang Kenangan</strong>
 
-                    <span>
-                        catatan kecil tentang kita
-                    </span>
+                    <span>catatan kecil tentang kita</span>
 
                 </div>
 
@@ -189,14 +201,10 @@
         </header>
 
 
-        <!-- 
-             KONTEN
-        = -->
-
+        <!-- KONTEN -->
         <main class="main-container">
 
             <!-- HERO -->
-
             <section class="hero-section">
 
                 <p class="section-label">
@@ -219,27 +227,16 @@
             </section>
 
 
-            <!-- 
-                 SAJAK
-            = -->
-
-            <section
-                id="sajak"
-                class="content-section"
-            >
+            <!-- SAJAK -->
+            <section id="sajak" class="content-section">
 
                 <div class="section-header">
 
                     <div>
 
-                        <p class="section-label">
-                            TULISAN
-                        </p>
+                        <p class="section-label">TULISAN</p>
 
-                        <h2>
-                            Tulis disini
-                        
-                        </h2>
+                        <h2>Tulis disini</h2>
 
                     </div>
 
@@ -248,45 +245,30 @@
                         class="primary-button small-button"
                         type="button"
                     >
-                        + Tambah 
+                        + Tambah
                     </button>
 
                 </div>
 
-                <div
-                    id="poemList"
-                    class="poem-list"
-                ></div>
+                <div id="poemList" class="poem-list"></div>
 
             </section>
 
 
-            <!-- 
-                 FOTO & VIDEO
-            = -->
-
-            <section
-                id="gallery"
-                class="content-section"
-            >
+            <!-- FOTO DAN VIDEO -->
+            <section id="gallery" class="content-section">
 
                 <div class="section-header">
 
                     <div>
 
-                        <p class="section-label">
-                            KENANGAN
-                        </p>
+                        <p class="section-label">KENANGAN</p>
 
-                        <h2>
-                            Foto & Video
-                        </h2>
+                        <h2>Foto &amp; Video</h2>
 
                     </div>
 
-                    <label
-                        class="primary-button small-button upload-button"
-                    >
+                    <label class="primary-button small-button upload-button">
 
                         + Tambah Media
 
@@ -301,40 +283,23 @@
 
                 </div>
 
+                <div id="mediaList" class="media-grid"></div>
 
-                <div
-                    id="mediaList"
-                    class="media-grid"
-                ></div>
-
-
-                <p class="information-text">
-                   
-                </p>
+                <p class="information-text"></p>
 
             </section>
 
 
-            <!-- 
-                 KALENDER
-            = -->
-
-            <section
-                id="calendar"
-                class="content-section"
-            >
+            <!-- KALENDER -->
+            <section id="calendar" class="content-section">
 
                 <div class="section-header">
 
                     <div>
 
-                        <p class="section-label">
-                            TANGGAL PENTING
-                        </p>
+                        <p class="section-label">TANGGAL PENTING</p>
 
-                        <h2>
-                            Kalender
-                        </h2>
+                        <h2>Kalender</h2>
 
                     </div>
 
@@ -362,9 +327,7 @@
                             ‹
                         </button>
 
-                        <h3 id="monthTitle">
-                            Januari 2026
-                        </h3>
+                        <h3 id="monthTitle">Januari 2026</h3>
 
                         <button
                             id="nextMonth"
@@ -399,30 +362,19 @@
                 </div>
 
 
-                <div
-                    id="eventList"
-                    class="event-list"
-                ></div>
+                <div id="eventList" class="event-list"></div>
 
-
-                <p class="information-text">
-                   
-                </p>
+                <p class="information-text"></p>
 
             </section>
 
         </main>
 
 
-        <!-- 
-             FOOTER
-        = -->
-
+        <!-- FOOTER -->
         <footer class="footer">
 
-            <p>
-                ♡ Ruang Kenangan
-            </p>
+            <p>♡ Ruang Kenangan</p>
 
             <span>
                 tempat menyimpan hal-hal yang berarti
@@ -431,10 +383,7 @@
         </footer>
 
 
-        <!-- 
-             FLOATING CALENDAR
-        = -->
-
+        <!-- FLOATING CALENDAR -->
         <button
             id="privateCalendarButton"
             class="private-calendar-float"
@@ -448,14 +397,8 @@
     </div>
 
 
-    <!-- 
-         MODAL SAJAK
-    = -->
-
-    <div
-        id="poemModal"
-        class="modal hidden"
-    >
+    <!-- MODAL SAJAK -->
+    <div id="poemModal" class="modal hidden">
 
         <div class="modal-card">
 
@@ -468,24 +411,15 @@
                 ×
             </button>
 
-            <p class="section-label">
-                
-            </p>
+            <p class="section-label"></p>
 
-            <h2 id="poemModalTitle">
-                Tambah 
-            </h2>
+            <h2 id="poemModalTitle">Tambah</h2>
 
             <form id="poemForm">
 
-                <input
-                    type="hidden"
-                    id="poemId"
-                >
+                <input type="hidden" id="poemId">
 
-                <label for="poemDate">
-                    Tanggal dibuat
-                </label>
+                <label for="poemDate">Tanggal dibuat</label>
 
                 <input
                     type="date"
@@ -493,9 +427,7 @@
                     required
                 >
 
-                <label for="poemTitle">
-                    Judul
-                </label>
+                <label for="poemTitle">Judul</label>
 
                 <input
                     type="text"
@@ -505,9 +437,7 @@
                     required
                 >
 
-                <label for="poemBody">
-                    Isi 
-                </label>
+                <label for="poemBody">Isi</label>
 
                 <textarea
                     id="poemBody"
@@ -520,24 +450,17 @@
                     type="submit"
                     class="primary-button full-button"
                 >
-                    Simpan 
+                    Simpan
                 </button>
 
             </form>
 
         </div>
-
     </div>
 
 
-    <!-- 
-         MODAL KALENDER
-    = -->
-
-    <div
-        id="eventModal"
-        class="modal hidden"
-    >
+    <!-- MODAL KALENDER -->
+    <div id="eventModal" class="modal hidden">
 
         <div class="modal-card">
 
@@ -550,24 +473,15 @@
                 ×
             </button>
 
-            <p class="section-label">
-                KALENDER
-            </p>
+            <p class="section-label">KALENDER</p>
 
-            <h2 id="eventModalTitle">
-                Tambah Jadwal
-            </h2>
+            <h2 id="eventModalTitle">Tambah Jadwal</h2>
 
             <form id="eventForm">
 
-                <input
-                    type="hidden"
-                    id="eventId"
-                >
+                <input type="hidden" id="eventId">
 
-                <label for="eventDate">
-                    Tanggal
-                </label>
+                <label for="eventDate">Tanggal</label>
 
                 <input
                     type="date"
@@ -575,41 +489,25 @@
                     required
                 >
 
-                <label for="eventType">
-                    Jenis
-                </label>
+                <label for="eventType">Jenis</label>
 
                 <select id="eventType">
 
-                    <option value="haid">
-                        Haid
-                    </option>
+                    <option value="haid">Haid</option>
 
-                    <option value="ketemu">
-                        Jadwal Ketemu
-                    </option>
+                    <option value="ketemu">Jadwal Ketemu</option>
 
-                    <option value="ulangtahun">
-                        Ulang Tahun
-                    </option>
+                    <option value="ulangtahun">Ulang Tahun</option>
 
-                    <option value="anniversary">
-                        Anniversary
-                    </option>
+                    <option value="anniversary">Anniversary</option>
 
-                    <option value="penting">
-                        Tanggal Penting
-                    </option>
+                    <option value="penting">Tanggal Penting</option>
 
-                    <option value="lainnya">
-                        Lainnya
-                    </option>
+                    <option value="lainnya">Lainnya</option>
 
                 </select>
 
-                <label for="eventTitle">
-                    Nama / Catatan
-                </label>
+                <label for="eventTitle">Nama / Catatan</label>
 
                 <input
                     type="text"
@@ -619,9 +517,7 @@
                     required
                 >
 
-                <label for="eventNote">
-                    Detail
-                </label>
+                <label for="eventNote">Detail</label>
 
                 <textarea
                     id="eventNote"
@@ -639,14 +535,10 @@
             </form>
 
         </div>
-
     </div>
 
 
-    <!-- 
-         SUPABASE
-    = -->
-
+    <!-- SUPABASE CONFIGURATION -->
     <script>
         window.SUPABASE_URL =
             "https://uankgacgaabogcelqcss.supabase.co";
@@ -655,7 +547,19 @@
             "sb_publishable_qmO8suGGLsWfyr70fabqzw_nDuikRSv";
     </script>
 
-    <script src="app.js"></script>
+
+    <!-- JAVASCRIPT MODULES -->
+    <script src="js/config.js"></script>
+    <script src="js/helpers.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/security.js"></script>
+
+    <script src="js/poems.js"></script>
+    <script src="js/media.js"></script>
+    <script src="js/calendar.js"></script>
+
+    <script src="js/app.js"></script>
 
 </body>
 </html>
+
